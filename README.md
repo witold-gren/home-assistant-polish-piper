@@ -424,7 +424,7 @@ i zapisz go: zostanie wczytany przy następnym zdaniu.
 
 ## Rozwój i testy
 
-Testy (477 przypadków: tekst → oczekiwane słowa, plik wymowy) uruchamia się w obrazie, bo tam jest Morfeusz:
+Testy (491 przypadków: tekst → oczekiwane słowa, plik wymowy) uruchamia się w obrazie, bo tam jest Morfeusz:
 
 ```sh
 docker compose build piper

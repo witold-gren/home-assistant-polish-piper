@@ -370,6 +370,7 @@ def _quantity(number: str, unit: str, before: list[str] | None = None) -> str:
     return f"{words} {forms[plural_index(n) if n else 2]}"
 
 
+_DEGREE_WORD = r"(?:stopień|stopnie|stopnia|stopni)"
 _UNIT_RE = "|".join(re.escape(u) for u in sorted(UNITS, key=len, reverse=True))
 
 _EMOJI = re.compile(
@@ -752,6 +753,17 @@ def normalize(text: str) -> str:
         return f"{m.group(1)} {declined(int(m.group(2)), 'gen', gender)} do {_quantity(m.group(3), unit, ['do'])}"
 
     t = _sub(rf"\b([Oo]d)\s+(\d{{1,6}})\s+do\s+(\d{{1,6}})\s?({_UNIT_RE})(?![\wąćęłńóśźż])", from_to, t)
+
+    # A degree word already written out: "9 stopni °C" -> "9 stopni Celsjusza" (espeak would
+    # add "stopień ce"), "9 stopni stopnia Celsjusza" -> "9 stopni Celsjusza", "5 stopni °" -> "5 stopni"
+    t = _sub(rf"\b({_DEGREE_WORD})(?:\s+{_DEGREE_WORD}\b)+", lambda m: m.group(1), t, re.IGNORECASE)
+    t = _sub(
+        rf"\b({_DEGREE_WORD})(?:\s+Celsjusza)?\s*(?:\(\s*)?(?:°\s?C|℃)(?:\s*\))?(?![\wąćęłńóśźż])",
+        lambda m: f"{m.group(1)} Celsjusza",
+        t,
+        re.IGNORECASE,
+    )
+    t = _sub(rf"\b({_DEGREE_WORD})\s*°(?![\wąćęłńóśźż])", lambda m: m.group(1), t, re.IGNORECASE)
 
     # Quantities: -3,5°C, 50 km/h, 92%, 72 kg
     t = _sub(

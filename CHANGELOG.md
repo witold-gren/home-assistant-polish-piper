@@ -4,6 +4,16 @@ Format: [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/). Numer wersji t
 `wyoming-piper` w obrazie; poprawki samej normalizacji na tym samym Piperze dostają dopisek
 `-2`, `-3`… (np. `2.5.2-2`).
 
+## [2.5.2-5] - 2026-12-20
+
+### Poprawione
+- Znak stopnia po słownie zapisanych stopniach nie jest już czytany drugi raz: „9 stopni °C” →
+  „dziewięć stopni Celsjusza” (espeak-ng dokładał „stopień ce”), „9 stopni Celsjusza (°C)” →
+  „dziewięć stopni Celsjusza”, „5 stopni °” → „pięć stopni”.
+- Podwójne słowo stopni z tekstu modelu językowego zostaje jedno: „9 stopni stopnia Celsjusza”
+  → „dziewięć stopni Celsjusza”.
+- 491 testów.
+
 ## [2.5.2-4] - 2026-11-20
 
 ### Zmienione

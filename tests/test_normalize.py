@@ -33,6 +33,14 @@ CASES = [
     ("22°C", "dwadzieścia dwa stopnie Celsjusza"),
     ("21.75 °C", "dwadzieścia jeden przecinek osiem stopnia Celsjusza"),
     ("0°C", "zero stopni Celsjusza"),
+    # degree word already written out (espeak would add "stopień ce" for the symbol)
+    ("Na zewnątrz mamy 9 stopni °C.", "Na zewnątrz mamy dziewięć stopni Celsjusza."),
+    ("Jest 2 stopnie ℃", "Jest dwa stopnie Celsjusza"),
+    ("Jest 9 stopni Celsjusza (°C).", "Jest dziewięć stopni Celsjusza."),
+    ("Jest 5 stopni °, sucho.", "Jest pięć stopni, sucho."),
+    ("Na zewnątrz jest 9 stopni stopnia Celsjusza i pochmurno.", "Na zewnątrz jest dziewięć stopni Celsjusza i pochmurno."),
+    ("Mamy 1 stopień stopnie.", "Mamy jeden stopień."),
+    ("Temperatura rośnie stopniowo o 2 stopnie.", "Temperatura rośnie stopniowo o dwa stopnie."),
     # --- units
     ("Jedzie 50 km/h.", "Jedzie pięćdziesiąt kilometrów na godzinę."),
     ("Waży 72 kg i ma 180 cm.", "Waży siedemdziesiąt dwa kilogramy i ma sto osiemdziesiąt centymetrów."),
